@@ -1,0 +1,326 @@
+.requests-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.page-sub {
+  font-size: 13px;
+  color: #475569;
+  margin: 0;
+}
+
+.requests-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.req-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  border: 1px solid #1a2540;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.req-tab:hover {
+  background: #1a2540;
+  color: #cbd5e1;
+}
+
+.req-tab.active {
+  background: #1e1e3f;
+  color: #818cf8;
+  border-color: #6366f1;
+}
+
+.tab-count {
+  background: #1a2540;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 20px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.req-tab.active .tab-count {
+  background: #312e81;
+  color: #a5b4fc;
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── THE CORE FIX ────────────────────────────────────────────────────────────
+   Use a TABLE layout instead of CSS grid.
+   Tables are the ONLY layout method guaranteed to align columns across rows
+   regardless of cell content. Every row shares the same column widths
+   because the table engine computes them together — not per-row.
+   This is exactly the use case tables were built for.
+─────────────────────────────────────────────────────────────────────────────── */
+
+.requests-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  table-layout: fixed;
+}
+
+/* column widths — these apply to EVERY row identically */
+.requests-table colgroup col:nth-child(1) { width: 220px; }
+.requests-table colgroup col:nth-child(2) { width: 180px; }
+.requests-table colgroup col:nth-child(3) { width: 110px; }
+.requests-table colgroup col:nth-child(4) { width: 100px; }
+.requests-table colgroup col:nth-child(5) { width: 190px; }
+
+.request-row td {
+  background: #0d1626;
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-top: 1px solid #1a2540;
+  border-bottom: 1px solid #1a2540;
+  transition: background 0.12s;
+}
+
+.request-row td:first-child {
+  border-left: 1px solid #1a2540;
+  border-radius: 12px 0 0 12px;
+  padding-left: 18px;
+}
+
+.request-row td:last-child {
+  border-right: 1px solid #1a2540;
+  border-radius: 0 12px 12px 0;
+  padding-right: 18px;
+}
+
+.request-row:hover td {
+  background: #111e33;
+  border-color: #2a3a5c;
+}
+
+/* col-vendor cell */
+.cell-vendor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vendor-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1e1e3f;
+  border: 1.5px solid #6366f1;
+  color: #818cf8;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vendor-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vendor-meta {
+  font-size: 11.5px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* col-product cell */
+.request-product {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.request-qty {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+/* col-date cell */
+.request-date {
+  font-size: 12px;
+  color: #475569;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* col-status cell */
+.cell-status {
+  text-align: center;
+}
+
+.req-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 0;
+  border-radius: 20px;
+  display: inline-block;
+  width: 78px;
+  text-align: center;
+}
+
+.status-pending  { background: rgba(245,158,11,0.12);  color: #fbbf24; }
+.status-approved { background: rgba(16,185,129,0.12);  color: #34d399; }
+.status-rejected { background: rgba(239,68,68,0.12);   color: #f87171; }
+
+/* col-actions cell — ALWAYS same width, buttons sit side by side */
+.cell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 36px;
+  white-space: nowrap;
+}
+
+.no-action {
+  color: #1e293b;
+  font-size: 13px;
+  margin-left: auto;
+}
+
+.btn-approve {
+  padding: 6px 13px;
+  background: rgba(16,185,129,0.12);
+  border: 1px solid rgba(16,185,129,0.25);
+  border-radius: 7px;
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-approve:hover {
+  background: rgba(16,185,129,0.22);
+  transform: translateY(-1px);
+}
+
+.btn-reject {
+  padding: 6px 13px;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 7px;
+  color: #f87171;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-reject:hover {
+  background: rgba(239,68,68,0.18);
+  transform: translateY(-1px);
+}
+
+/* empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 14px;
+  color: #475569;
+  margin: 0;
+}
+
+/* Responsive — below 900px switch to card layout */
+@media (max-width: 900px) {
+  .requests-table,
+  .requests-table tbody,
+  .requests-table tr,
+  .requests-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .request-row td {
+    border: none;
+    padding: 4px 16px;
+  }
+
+  .request-row td:first-child {
+    border-radius: 12px 12px 0 0;
+    border-top: 1px solid #1a2540;
+    border-left: 1px solid #1a2540;
+    border-right: 1px solid #1a2540;
+    padding-top: 14px;
+  }
+
+  .request-row td:last-child {
+    border-radius: 0 0 12px 12px;
+    border-bottom: 1px solid #1a2540;
+    border-left: 1px solid #1a2540;
+    border-right: 1px solid #1a2540;
+    padding-bottom: 14px;
+  }
+
+  .request-row td {
+    border-left: 1px solid #1a2540;
+    border-right: 1px solid #1a2540;
+  }
+
+  .request-date { text-align: left; }
+  .cell-status  { text-align: left; }
+  .cell-actions { justify-content: flex-start; }
+}
